@@ -34,7 +34,9 @@ if (
 const allowedOrigins = [
   'http://localhost:5173',
   'https://codebypii.vercel.app',
+  'https://www.codebypii.vercel.app',
 ];
+
 
 // Security
 app.use(helmet({
@@ -48,7 +50,8 @@ app.use(cors({
       return callback(null, true);
     }
 
-    return callback(new Error(`CORS blocked for origin: ${origin}`));
+    console.error('Blocked CORS origin:', origin);
+    return callback(new Error(`Request origin not allowed: ${origin}`));
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
