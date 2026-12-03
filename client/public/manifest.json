@@ -1,0 +1,17 @@
+{
+  "name": "CodeByPii",
+  "short_name": "CodeByPii",
+  "description": "Digital Agency — websites, software, and digital products.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101B17",
+  "theme_color": "#101B17",
+  "icons": [
+    {
+      "src": "/logo2.png",
+      "type": "image/png",
+      "sizes": "342x374",
+      "purpose": "maskable any"
+    }
+  ]
+}
