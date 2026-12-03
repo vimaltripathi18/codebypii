@@ -17,8 +17,18 @@ const app = express();
 // Server configuration
 const PORT = Number(process.env.PORT) || 5000;
 
-const MONGODB_URI =
-  process.env.MONGODB_URI || 'mongodb://localhost:27017/codebypii';
+const MONGODB_URI = process.env.MONGODB_URI?.trim();
+
+if (!MONGODB_URI) {
+  throw new Error('MONGODB_URI is missing from environment variables');
+}
+
+if (
+  !MONGODB_URI.startsWith('mongodb://') &&
+  !MONGODB_URI.startsWith('mongodb+srv://')
+) {
+  throw new Error('Invalid MongoDB connection string format');
+}
 
 // Allowed frontend origins
 const allowedOrigins = [
